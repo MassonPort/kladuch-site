@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f9fc">
-  <meta name="description" content="Android-приложения Kladuch: Kladux, Читалка и Пульт связи. Описания, загрузки и обновления.">
+  <meta name="description" content="Android-приложения Kladuch: Kladux, Читалка, Пульт связи и LedDot. Описания, загрузки и обновления.">
   <title>Kladuch — Android-приложения</title>
   <style>
     :root {
@@ -12,168 +12,51 @@
       --ink: #172033;
       --muted: #647087;
       --blue: #2864dc;
-      --blue-dark: #194db5;
       --line: #e5eaf2;
       --soft: #f3f6fc;
       --white: #fff;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--white);
-      font-family: Inter, Arial, Helvetica, sans-serif;
-      line-height: 1.6;
-    }
+    body { margin: 0; color: var(--ink); background: var(--white); font-family: Inter, Arial, Helvetica, sans-serif; line-height: 1.6; }
     a { color: inherit; }
     .wrap { width: min(1120px, calc(100% - 44px)); margin: 0 auto; }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 5;
-      background: rgba(255,255,255,.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-    .brand {
-      font-size: 26px;
-      font-weight: 850;
-      letter-spacing: -.8px;
-      text-decoration: none;
-    }
+    header { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-size: 26px; font-weight: 850; letter-spacing: -.8px; text-decoration: none; }
     .brand span { color: var(--blue); }
     nav { display: flex; gap: 28px; }
-    nav a {
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-    }
+    nav a { color: var(--muted); font-size: 14px; font-weight: 600; text-decoration: none; }
     nav a:hover { color: var(--blue); }
-    .hero {
-      padding: 92px 0 86px;
-      background:
-        radial-gradient(ellipse at 82% 18%, rgba(40,100,220,.10), transparent 34%),
-        linear-gradient(180deg, #f7f9fd 0%, #fff 100%);
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      color: var(--blue);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-    }
-    .eyebrow:before {
-      content: "";
-      width: 22px;
-      height: 2px;
-      background: var(--blue);
-      border-radius: 2px;
-    }
-    h1 {
-      max-width: 760px;
-      margin: 18px 0 20px;
-      font-size: clamp(40px, 6vw, 66px);
-      line-height: 1.06;
-      letter-spacing: -2.5px;
-    }
-    .lead {
-      max-width: 660px;
-      margin: 0;
-      color: var(--muted);
-      font-size: clamp(17px, 2vw, 20px);
-    }
-    .hero-note {
-      display: inline-block;
-      margin-top: 30px;
-      padding: 10px 15px;
-      border: 1px solid #dfe7f7;
-      border-radius: 10px;
-      background: rgba(255,255,255,.75);
-      color: #53627a;
-      font-size: 13px;
-    }
+    .hero { padding: 92px 0 86px; background: radial-gradient(ellipse at 82% 18%, rgba(40,100,220,.10), transparent 34%), linear-gradient(180deg, #f7f9fd 0%, #fff 100%); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+    .eyebrow:before { content: ""; width: 22px; height: 2px; background: var(--blue); border-radius: 2px; }
+    h1 { max-width: 760px; margin: 18px 0 20px; font-size: clamp(40px, 6vw, 66px); line-height: 1.06; letter-spacing: -2.5px; }
+    .lead { max-width: 660px; margin: 0; color: var(--muted); font-size: clamp(17px, 2vw, 20px); }
+    .hero-note { display: inline-block; margin-top: 30px; padding: 10px 15px; border: 1px solid #dfe7f7; border-radius: 10px; background: rgba(255,255,255,.75); color: #53627a; font-size: 13px; }
     section { padding: 76px 0; }
     .section-head { margin-bottom: 30px; }
     h2 { margin: 0 0 8px; font-size: clamp(28px, 4vw, 36px); letter-spacing: -.8px; }
     .sub { margin: 0; color: var(--muted); }
-    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-    .card {
-      min-height: 270px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 26px;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: #fff;
-      box-shadow: 0 8px 26px rgba(22, 42, 78, .035);
-      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-    }
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: #cbd8f2;
-      box-shadow: 0 14px 34px rgba(22, 42, 78, .08);
-    }
-    .app-mark {
-      width: 48px;
-      height: 48px;
-      display: grid;
-      place-items: center;
-      border-radius: 14px;
-      background: var(--soft);
-      color: var(--blue);
-      font-size: 22px;
-      font-weight: 800;
-    }
-    .tag {
-      margin-top: 20px;
-      color: var(--blue);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: .3px;
-    }
+    .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .card { min-height: 285px; display: flex; flex-direction: column; align-items: flex-start; padding: 23px; border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: 0 8px 26px rgba(22, 42, 78, .035); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+    .card:hover { transform: translateY(-3px); border-color: #cbd8f2; box-shadow: 0 14px 34px rgba(22, 42, 78, .08); }
+    .app-mark { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--soft); color: var(--blue); font-size: 22px; font-weight: 800; }
+    .tag { margin-top: 18px; color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: .3px; }
     h3 { margin: 5px 0 8px; font-size: 22px; letter-spacing: -.3px; }
-    .card p { margin: 0 0 22px; color: var(--muted); font-size: 14px; }
-    .status {
-      margin-top: auto;
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
-      width: 100%;
-      color: #7a8496;
-      font-size: 12px;
-    }
-    .about {
-      background: #f7f9fc;
-      border-top: 1px solid var(--line);
-    }
+    .card p { margin: 0 0 20px; color: var(--muted); font-size: 14px; }
+    .status { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); width: 100%; color: #7a8496; font-size: 12px; }
+    .about { background: #f7f9fc; border-top: 1px solid var(--line); }
     .about-copy { max-width: 760px; color: var(--muted); }
-    footer {
-      padding: 25px 0;
-      border-top: 1px solid var(--line);
-      color: #7a8496;
-      font-size: 13px;
-    }
+    footer { padding: 25px 0; border-top: 1px solid var(--line); color: #7a8496; font-size: 13px; }
     .footer-row { display: flex; justify-content: space-between; gap: 20px; }
-    @media (max-width: 760px) {
+    @media (max-width: 960px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 32px, 1120px); }
       .cards { grid-template-columns: 1fr; }
       .hero { padding: 66px 0 60px; }
       section { padding: 58px 0; }
       .card { min-height: 0; }
-    }
-    @media (max-width: 480px) {
-      .wrap { width: min(100% - 32px, 1120px); }
       .nav { min-height: 66px; }
       nav { gap: 15px; }
       nav a { font-size: 13px; }
@@ -199,7 +82,7 @@
       <div class="wrap">
         <div class="eyebrow">Android-приложения</div>
         <h1>Цифровые инструменты для ваших задач</h1>
-        <p class="lead">Разрабатываем удобные приложения для чтения, работы и общения. На этом сайте будут размещаться описания продуктов, актуальные версии и официальные ссылки для загрузки.</p>
+        <p class="lead">Разрабатываем удобные приложения для чтения, работы, общения и повседневных задач. На этом сайте будут размещаться описания продуктов, актуальные версии и официальные ссылки для загрузки.</p>
         <div class="hero-note">Официальный сайт проектов Kladuch</div>
       </div>
     </section>
@@ -216,7 +99,7 @@
             <div class="app-mark" aria-hidden="true">K</div>
             <div class="tag">МОБИЛЬНОЕ ПРИЛОЖЕНИЕ</div>
             <h3>Kladux</h3>
-            <p>Отдельный проект для Android. Описание возможностей, скриншоты и установочный файл появятся на этой странице после подготовки публичного релиза.</p>
+            <p>Отдельный проект для Android. Описание возможностей, скриншоты и установочный файл появятся после подготовки публичного релиза.</p>
             <div class="status">Публичная версия готовится</div>
           </article>
 
@@ -234,6 +117,14 @@
             <h3>Пульт связи</h3>
             <p>Мессенджер для приватного общения в небольшой группе. Подробности о подключении и распространении будут опубликованы отдельно.</p>
             <div class="status">В разработке</div>
+          </article>
+
+          <article class="card">
+            <div class="app-mark" aria-hidden="true">L</div>
+            <div class="tag">УВЕДОМЛЕНИЯ</div>
+            <h3>LedDot</h3>
+            <p>Приложение для отображения пропущенных событий с помощью индикаторов, чтобы важные уведомления было легче заметить.</p>
+            <div class="status">Информация о версии и загрузке готовится</div>
           </article>
         </div>
       </div>
