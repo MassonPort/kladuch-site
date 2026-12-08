@@ -1,0 +1,7 @@
+{
+  "version": "1.0.0",
+  "versionCode": 1,
+  "apkUrl": "https://github.com/MassonPort/kladuch-site/releases/download/leddot-test-1/LedDot.apk",
+  "sha256": "ba04e7ac1cd2b6cc67f9df71b41d2f2ccabf35fbcb4a1629b3f789ca1afd8c48",
+  "changelog": "Тестовая версия LedDot."
+}
