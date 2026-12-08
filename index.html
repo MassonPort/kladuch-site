@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kladuch — Android-приложения для работы с документами, чтения и общения.">
+  <title>Kladuch — приложения</title>
+  <style>
+    :root { color-scheme: light; --ink:#172033; --muted:#667085; --blue:#2864dc; --line:#e7ebf2; --soft:#f5f8ff; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Arial,Helvetica,sans-serif; color:var(--ink); background:#fff; line-height:1.6; }
+    .wrap { width:min(1080px, calc(100% - 40px)); margin:auto; }
+    header { border-bottom:1px solid var(--line); }
+    .nav { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { font-size:25px; font-weight:800; letter-spacing:.2px; }
+    .brand span { color:var(--blue); }
+    nav a { color:var(--muted); text-decoration:none; margin-left:24px; font-size:14px; }
+    .hero { padding:82px 0 70px; background:linear-gradient(180deg,#f7f9ff 0%,#fff 100%); }
+    .eyebrow { color:var(--blue); font-weight:700; font-size:13px; letter-spacing:1.4px; text-transform:uppercase; }
+    h1 { max-width:720px; margin:14px 0 18px; font-size:clamp(38px,6vw,62px); line-height:1.08; letter-spacing:-1.8px; }
+    .lead { max-width:650px; color:var(--muted); font-size:19px; margin:0; }
+    section { padding:58px 0; }
+    h2 { font-size:30px; margin:0 0 10px; }
+    .sub { color:var(--muted); margin:0 0 28px; }
+    .cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+    .card { border:1px solid var(--line); border-radius:16px; padding:24px; background:#fff; }
+    .tag { display:inline-block; padding:4px 10px; border-radius:20px; background:var(--soft); color:var(--blue); font-size:12px; font-weight:700; }
+    h3 { margin:16px 0 8px; font-size:21px; }
+    .card p { min-height:76px; color:var(--muted); margin:0 0 16px; }
+    .status { color:var(--muted); font-size:13px; }
+    footer { border-top:1px solid var(--line); padding:25px 0; color:var(--muted); font-size:13px; }
+    @media(max-width:720px) { .cards{grid-template-columns:1fr;} .hero{padding:58px 0 48px;} nav a{margin-left:12px;} .card p{min-height:0;} }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">Kla<span>duch</span></div>
+      <nav><a href="#apps">Приложения</a><a href="#about">О проекте</a></nav>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Программные продукты Kladuch</div>
+        <h1>Полезные приложения для повседневных задач</h1>
+        <p class="lead">Создаём удобные Android-приложения для работы с документами, чтения и общения. Здесь будут доступны описания, загрузки и обновления.</p>
+      </div>
+    </div>
+    <section id="apps">
+      <div class="wrap">
+        <h2>Приложения</h2>
+        <p class="sub">Выберите приложение, чтобы узнать о нём подробнее.</p>
+        <div class="cards">
+          <article class="card">
+            <span class="tag">Работа с чертежами</span>
+            <h3>Kladuch</h3>
+            <p>Просмотр чертежей DWG и PDF и инструменты для измерения размеров.</p>
+            <span class="status">Страница приложения готовится</span>
+          </article>
+          <article class="card">
+            <span class="tag">Чтение</span>
+            <h3>Читалка</h3>
+            <p>Приложение для комфортного чтения электронных книг на Android.</p>
+            <span class="status">Страница приложения готовится</span>
+          </article>
+          <article class="card">
+            <span class="tag">Общение</span>
+            <h3>Пульт связи</h3>
+            <p>Частный мессенджер для общения в небольшой группе.</p>
+            <span class="status">В разработке</span>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="about">
+      <div class="wrap">
+        <h2>О проекте</h2>
+        <p class="sub">Kladuch — независимый проект по созданию практичных цифровых инструментов. Информация о версиях, загрузках и поддержке будет добавляться по мере подготовки приложений к публикации.</p>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">© 2026 Kladuch</div></footer>
+</body>
+</html>
