@@ -1,5 +1,5 @@
 {
-  "apkUrl": "https://github.com/MassonPort/kladuch-site/releases/download/kladux-1/Kladux-release.1.apk",
-  "sha256": "d8f6d080cf5fd34da10336c72b4afb81f9490c1dd9249232f7f6052ccc6744a8",
-  "changelog": "Текущая опубликованная версия."
+  "apkUrl": "https://github.com/MassonPort/kladuch-site/releases/download/kladux-0.18.5/Kladux-release.apk",
+  "sha256": "e42f027a7d5fe7de026a75ff474fb3b586ae9784fe9122b3b995f0849885325c",
+  "changelog": "Kladux 0.18.5 (сборка 40): добавлено измерение углов."
 }
