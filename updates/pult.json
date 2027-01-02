@@ -1,8 +1,8 @@
 {
-  "version": "2.4.1",
-  "versionName": "2.4.1",
-  "versionCode": 7,
-  "apkUrl": "https://github.com/MassonPort/kladuch-site/releases/download/pult-1/pult-2.4.1.apk",
-  "sha256": "e891e15e5017022280c8ed05e256e5ce355813d4a26cc8d04f088ceb513f7ad7",
-  "changelog": "Автовыключение экрана: переключатель и таймер 30 с / 1 / 2 / 5 / 10 мин. Экран не гаснет во время звонка. Датчик приближения сохранён."
+  "version": "2.4.6",
+  "versionName": "2.4.6",
+  "versionCode": 17,
+  "apkUrl": "https://github.com/MassonPort/kladuch-site/releases/download/pult-1/pult-2.4.6.apk",
+  "sha256": "2a18767599e160b9721a5a68712b4037a58e040c17ef90846eaa49b4a0ab5a46",
+  "changelog": "Исправлено сворачивание приложения в режим PiP при выходе на главный экран. Улучшено возобновление WebView после перехода в PiP."
 }
